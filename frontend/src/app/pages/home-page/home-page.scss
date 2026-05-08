@@ -1,0 +1,284 @@
+.page {
+  height: 100vh;
+  width: 100%;
+}
+
+.home-page-container {
+  background-image: url('/assets/img/background-burger.png');
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-size: cover;
+  background-position: center;
+  flex-direction: column;
+  position: relative;
+
+  .logo {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 100px;
+    height: auto;
+  }
+
+
+  .content-home-page {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+
+    h1 {
+      color: white;
+      font-size: 5rem;
+      font-weight: bold;
+      margin: 0;
+      position: absolute;
+      width: 100%;
+      top: 30vh;
+    }
+
+    input {
+      width: 55rem;
+      height: 5vh;
+      padding: 15px 20px;
+      font-size: 1.5rem;
+      border-radius: 3rem;
+      border: none;
+      outline: none;
+    }
+  }
+}
+
+.discover-anchor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 14;
+  position: absolute;
+  top: 80vh;
+}
+
+
+.second-section {
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: 100vh;
+  margin-top: 10vh;
+
+  .filters-container {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+
+    .filter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: 20px;
+      border: 1px solid #c8c2ce;
+      padding: 10px;
+      width: fit-content;
+      transition: all 0.3s ease;
+
+      img {
+        height: 20px;
+        width: auto;
+        transition: transform 0.3s ease;
+      }
+    }
+
+    .filter:hover {
+      background: #c3c3c3;
+      cursor: pointer;
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.50);
+    }
+  }
+
+  .suggestions-section {
+    margin-bottom: 50px;
+    padding: 0 20px;
+    margin-top: 10vh;
+
+    h2 {
+      margin: 0 0 10px 0;
+      font-size: 2rem;
+      font-weight: bold;
+      text-decoration: underline;
+    }
+
+    .suggestions-scroll {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+
+    .suggestion {
+      min-width: 180px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .suggestion-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      background: white;
+      padding: 10px;
+      border-radius: 15px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+
+      img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 10px;
+        transition: transform 0.3s ease;
+      }
+
+      .name {
+        font-weight: bold;
+        font-size: 1.2rem;
+
+      }
+
+      .style {
+        font-size: 0.9rem;
+        color: #6c6c6c;
+      }
+    }
+
+
+    .suggestion:hover .suggestion-inner {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      cursor: pointer;
+    }
+  }
+}
+
+
+.restaurants-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem 0;
+}
+
+.suggestion-inner {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+
+  .name {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    padding: 1rem 1rem 0.5rem 1rem;
+  }
+
+  .type {
+    font-size: 0.95rem;
+    color: #666;
+    padding: 0 1rem 0.25rem 1rem;
+  }
+
+  .style {
+    font-size: 0.9rem;
+    color: #2e9861;
+    font-weight: 600;
+    padding: 0 1rem 1rem 1rem;
+  }
+}
+
+h2 {
+  font-size: 2rem;
+  margin: 2rem 0 1rem 0;
+  color: #1a1a1a;
+}
+
+.nav-bar {
+  position: fixed;
+  z-index: 10;
+  width: 100%;
+}
+
+
+.content-home-page input {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.down-arrow {
+  z-index: 4;
+  width: 5rem;
+  height: 5rem;
+  cursor: pointer;
+  animation: bounce 2s ease-in-out infinite;
+  transition: transform 0.3s ease;
+}
+
+.down-arrow:hover {
+  animation-play-state: paused;
+  transform: scale(1.2);
+}
+
+
+.down-arrow-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  top: 75vh;
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  80% {
+    transform: translateY(-20px);
+  }
+}
+
+.restaurant-picture-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.opened {
+  color: #2e9861;
+  padding: 0 1rem 1rem 1rem;
+}
+
+.closed {
+  color: #EE4B2B;
+  padding: 0 1rem 1rem 1rem;
+}

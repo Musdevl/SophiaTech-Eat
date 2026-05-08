@@ -1,0 +1,67 @@
+<app-navbar [context]="'customer'"></app-navbar>
+
+<div class="dish-container">
+  <div class="back-btn-container" (click)="navigateToRestaurant()">
+    <button class="back-button">Retour</button>
+    <img src="../../../assets/icons/back-buttons.svg" alt="Back Button" class="back-button-icon">
+  </div>
+  <div class="dish-content">
+    <!-- Image Section -->
+    <div class="dish-image-section">
+      <img [src]="getDishPicture()" [alt]="getDishName()" class="dish-picture">
+      <div class="dish-badges">
+        <span class="badge badge-type">{{format(getDishType())}}</span>
+        <span class="badge badge-subtype" *ngIf="getDishSubType()">{{format(getDishSubType())}}</span>
+      </div>
+    </div>
+
+
+    <!-- Info Section -->
+    <div class="dish-info-section">
+      <h1 class="dish-name">{{getDishName()}}</h1>
+
+      <div class="price-section">
+        <span class="price-label">Prix de base:</span>
+        <span class="price-value">{{getDishPrice()}}€</span>
+      </div>
+
+      <!-- Toppings Section -->
+      <div class="toppings-section" *ngIf="getDishToppings().length > 0">
+        <h3 class="section-title">Personnalisez votre plat</h3>
+        <div class="toppings-list">
+          <div *ngFor="let topping of getDishToppings()" class="topping-item"
+            [class.selected]="isToppingSelected(topping.name)" (click)="toggleTopping(topping.name, topping.price)">
+            <div class="topping-info">
+              <span class="topping-name">{{format(topping.name)}}</span>
+              <span class="topping-price">+{{topping.price}}€</span>
+            </div>
+            <div class="topping-checkbox">
+              <span *ngIf="isToppingSelected(topping.name)">✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quantity Section -->
+      <div class="quantity-section">
+        <h3 class="section-title">Quantité</h3>
+        <div class="quantity-controls">
+          <button class="quantity-btn" (click)="decreaseQuantity()" [disabled]="quantity <= 1">-</button>
+          <span class="quantity-value">{{quantity}}</span>
+          <button class="quantity-btn" (click)="increaseQuantity()">+</button>
+        </div>
+      </div>
+
+      <!-- Total and Add to Cart -->
+      <div class="cart-section">
+        <div class="total-price">
+          <span class="total-label">Total:</span>
+          <span class="total-value">{{getTotalPrice()}}€</span>
+        </div>
+        <button class="add-to-cart-btn" [disabled]="!restaurantOpened" (click)="addToCart()">
+          Ajouter au panier
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

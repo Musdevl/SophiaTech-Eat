@@ -1,0 +1,39 @@
+<div class="restaurant-page">
+  <app-navbar class="nav-bar" (loginPopupOpened)="openLoginPopup()" [context]="'customer'"></app-navbar>
+  <app-login-pop-up [showLoginPopup]="isLogginPopUp" (closePopUp)="closeLoginPopup()"></app-login-pop-up>
+  <div class="back-btn-container" (click)="navigateToHome()">
+    <button class="back-button">Retour</button>
+    <img src="../../../assets/icons/back-buttons.svg" alt="Back Button" class="back-button-icon">
+  </div>
+  <h1>{{ getRestaurantName() }}</h1>
+
+  <h2 class="no-dishes" *ngIf="restaurantDishes.length <= 0">
+    Aucun plats disponibles
+  </h2>
+
+  <div class="dishes-container">
+    <div class="dishes">
+      <div class="dish" *ngFor="let dish of restaurantDishes">
+        <img class="dish-img" [src]="dish.picture" (click)="selectDish(dish)" alt="dish-img">
+
+        <div class="dish-info">
+          <div class="dish-name" (click)="selectDish(dish)">{{ format(dish.name) }}</div>
+          <div class="dish-toppings" *ngIf="dish.toppings && dish.toppings.length > 0">
+            Toppings:
+            <span *ngFor="let t of dish.toppings; let i=index">
+              {{ format(t.name) }}<span *ngIf="i < dish.toppings.length - 1">, </span>
+            </span>
+          </div>
+          <div class="dish-price">{{ dish.price }}€</div>
+          <div class="dish-type">{{ format(dish.dishType) }} - {{ format(dish.dishSubType) }}</div>
+          <button class="add-to-basket" (click)="addToCart(dish)" [disabled]="!restaurantOpened">Ajouter au
+            panier</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-topping-popup [dish]="selectedDish" [visible]="showToppingPopup" (onConfirm)="onToppingsConfirmed($event)"
+    (onClose)="onPopupClosed()">
+  </app-topping-popup>
+</div>

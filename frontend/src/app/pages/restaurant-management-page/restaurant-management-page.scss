@@ -1,0 +1,86 @@
+.restaurants-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5vh;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2rem;
+  margin: 2rem 0;
+  color: #1a1a1a;
+  margin-top: 0;
+  text-decoration: underline;
+}
+
+.restaurants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.create-dish-pop-up{
+  width: 100%;
+}
+
+.search-bar-management-page {
+  width: 100%;
+}
+
+.restaurant-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.restaurant-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.restaurant-info {
+  padding: 1.5rem;
+}
+
+.restaurant-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  color: #1a1a1a;
+}
+
+.restaurant-address {
+  color: #666;
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+.restaurant-phone {
+  color: #2e9861;
+  margin: 0.5rem 0 0 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.no-restaurants {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #666;
+  padding: 4rem 2rem;
+}
+
+.restaurant-container {
+  width: 80%;
+}

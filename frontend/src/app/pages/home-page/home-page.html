@@ -1,0 +1,49 @@
+<div id="container">
+  <app-navbar class="nav-bar" [searchBar]="true" [context]="'customer'"></app-navbar>
+
+  <div class="down-arrow-container">
+    <img src="../../../assets/icons/down-arrow.svg" alt="down arrow" class="down-arrow" (click)="scrollDown()">
+  </div>
+
+  <div class="page home-page-container">
+    <div class="content-home-page">
+      <h1>Cliquez, commandez, mangez !</h1>
+    </div>
+  </div>
+
+  <div class="page second-section">
+    <div *ngIf="isLogged()" class="suggestions-section">
+      <h2>Suggestions</h2>
+      <div class="suggestions-scroll">
+        <div class="suggestion" *ngFor="let s of getSuggestion()">
+          <div class="suggestion-inner" (click)="navigateToRestaurantMenu(s.id)">
+            <img [src]="s.picture" alt="">
+            <div class="name">{{ format(s.name) }}</div>
+            <div class="type">{{ format(s.establishmentType) }}</div>
+            <div class="style">{{ format(s.cookingType) }}</div>
+            <div *ngIf="isRestaurantOpened(s.id)" class="opened status">Ouvert</div>
+            <div *ngIf="!isRestaurantOpened(s.id)" class="closed status">Fermé</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="suggestions-section">
+      <h2>Restaurants</h2>
+      <div class="suggestions-scroll">
+        <div class="suggestion" *ngFor="let s of getRestaurant()">
+          <div class="suggestion-inner" (click)="navigateToRestaurantMenu(s.id)">
+            <div class="restaurant-picture-container">
+              <img [src]="s.picture" alt="restaurant-picture">
+            </div>
+            <div class="name">{{ format(s.name) }}</div>
+            <div class="type">{{ format(s.establishmentType) }}</div>
+            <div class="style">{{ format(s.cookingType) }}</div>
+            <div *ngIf="isRestaurantOpened(s.id)" class="opened status">Ouvert</div>
+            <div *ngIf="!isRestaurantOpened(s.id)" class="closed status">Fermé</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<app-navbar [context]="'customer'"></app-navbar>
+
+<div class="cart-page-container">
+  <div class="checkout-container">
+    <h1>
+      Panier
+    </h1>
+    <div class="dishes-container">
+      <div *ngIf="getDishes().length <= 0" class="empty-cart">
+        <button (click)="navigateToHome()" class="empty-cart-btn">Commencez vos achats</button>
+      </div>
+      <div class="dish" *ngFor="let dishInCart of getDishes()">
+        <img src="{{dishInCart.dish.picture}}" alt="{{dishInCart.dish.name}}" class="dish-photo">
+
+        <div class="dish-info">
+          <div class="delete-icon">
+            <img src="assets/img/trashcan.png" alt="Delete" (click)="removeDish(dishInCart.dish.id)">
+          </div>
+          <div class="dish-details">
+            <div class="dish-name">{{ dishInCart.dish.name }}</div>
+            <div class="dish-toppings" *ngIf="dishInCart.selectedToppings && dishInCart.selectedToppings.length > 0">
+              Toppings:
+              <span *ngFor="let t of dishInCart.selectedToppings; let i=index">
+                {{ format(t.name) }}<span *ngIf="i < dishInCart.selectedToppings.length - 1">, </span>
+              </span>
+            </div>
+            <div class="dish-price-quantity">
+              <div class="dish-price">{{ computePrice(dishInCart) }} €</div>
+              <div class="dish-quantity">Quantité: {{ dishInCart.quantity }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-total text="Valider le panier" [context]="'checkout'"></app-total>
+</div>

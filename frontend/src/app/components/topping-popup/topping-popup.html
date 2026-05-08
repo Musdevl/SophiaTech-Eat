@@ -1,0 +1,19 @@
+<div class="popup-overlay" *ngIf="visible" (click)="close()">
+  <div class="popup-box" (click)="$event.stopPropagation()">
+    <h2>{{ dish?.name }}</h2>
+    <p>Sélectionnez vos toppings</p>
+
+    <div class="toppings-list">
+      <div class="topping" *ngFor="let topping of dish?.toppings" (click)="toggleTopping(topping)">
+        <input type="checkbox" [checked]="isSelected(topping)">
+        <span>{{ topping.name }}</span>
+        <span class="topping-price">+{{ topping.price }}€</span>
+      </div>
+    </div>
+
+    <div class="popup-buttons">
+      <button class="cancel-btn" (click)="close()">Annuler</button>
+      <button class="confirm-btn" (click)="confirm()">Ajouter au panier</button>
+    </div>
+  </div>
+</div>

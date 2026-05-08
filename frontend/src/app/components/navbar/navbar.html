@@ -1,0 +1,41 @@
+<nav class="navbar">
+  <img src="/assets/img/logo.png" class="logo" alt="Logo" (click)="navigateToHome()" />
+
+
+
+  <div class="navbar-right">
+    <div *ngIf="context==='customer'" class="cart-container">
+      <img src="/assets/img/cart.png" class="cart" alt="Cart" (click)="navigateToCart()" />
+      <span class="cart-badge">{{getCartCount()}}</span>
+    </div>
+
+    <button *ngIf="context==='customer' && !isCustomerLoggedIn()" class="login-btn" (click)="openLoginPopup()">
+      {{ isCustomerLoggedIn() ? getCurrentUsername() : 'Login' }}
+    </button>
+
+    <button *ngIf="context==='customer' && isCustomerLoggedIn()" class="login-btn" (click)="openProfilePopup()">
+      {{ isCustomerLoggedIn() ? getCurrentUsername() : 'Login' }}
+    </button>
+
+    <button *ngIf="context==='owner' && !isOwnerLoggedIn()" class="login-btn" (click)="openLoginPopup()">
+      {{ isOwnerLoggedIn() ? getOwnerName() : 'Login' }}
+    </button>
+
+    <button *ngIf="context==='owner' && isOwnerLoggedIn()" class="login-btn" (click)="openProfilePopup()">
+      {{ isOwnerLoggedIn() ? getOwnerName() : 'Login' }}
+    </button>
+  </div>
+</nav>
+
+<div *ngIf="searchBar" class="search-bar" [class.centered]="!isScrolled" [class.scrolled]="isScrolled">
+  <img src="../../../assets/icons/filter.svg" alt="filter-icon" class="filter-icon" (click)="toggleFilters()">
+  <input type="text" placeholder="Que voulez-vous manger ?" [(ngModel)]="userInput" />
+  <img src="../../../assets/icons/magnifying-glass.svg" alt="search-icon" class="search-icon" (click)="search()">
+</div>
+
+<app-filter-pop-up [showFiltersPopup]="filtersOpened" (closeFilterPopUp)="toggleFilters()"></app-filter-pop-up>
+
+<app-profile-pop-up [showProfilePopup]="showProfilePopup" [context]="context"
+  (closeProfilePopUp)="closeProfilePopup()"></app-profile-pop-up>
+
+<app-login-pop-up [showLoginPopup]="loginPopupOpened" (closeLoginPopUp)="closeLoginPopUp()"></app-login-pop-up>

@@ -1,0 +1,42 @@
+<div class="popup-overlay" *ngIf="showLoginPopup" (click)="closeLoginPopup()">
+  <div class="popup-content" (click)="$event.stopPropagation()">
+    <div class="popup-header">
+      <h2>Connexion</h2>
+      <button class="close-btn" (click)="closeLoginPopup()">&times;</button>
+    </div>
+
+    <div class="user-type-selector">
+      <button
+        type="button"
+        class="user-type-btn"
+        [class.active]="userType === 'customer'"
+        (click)="userType = 'customer'">
+        Client
+      </button>
+      <button
+        type="button"
+        class="user-type-btn"
+        [class.active]="userType === 'restaurant'"
+        (click)="userType = 'restaurant'">
+        Restaurateur
+      </button>
+    </div>
+
+    <form (ngSubmit)="submitLogin()">
+      <div class="form-group">
+        <label for="username">Nom d'utilisateur</label>
+        <input
+          type="text"
+          id="username"
+          [(ngModel)]="username"
+          name="username"
+          placeholder="Entrez votre nom d'utilisateur"
+          required
+          autocomplete="username"
+        />
+      </div>
+
+      <button type="submit" class="submit-btn">Se connecter</button>
+    </form>
+  </div>
+</div>

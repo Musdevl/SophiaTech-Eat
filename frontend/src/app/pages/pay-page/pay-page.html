@@ -1,0 +1,54 @@
+<app-navbar [context]="'customer'" [loginPopupOpened]="loginPopUp"></app-navbar>
+
+<div class="pay-page">
+  <div class="selection">
+    <h1>Selectionnez un horaire de livraison</h1>
+
+
+      <div *ngIf="getSchedules().length <= 0" class="no-schedule">
+        Aucun créneau disponible
+      </div>
+    <div class="options">
+
+      <ng-container *ngFor="let s of getSchedules()">
+        <div
+          class="option"
+          *ngIf="s.capacity > 0"
+          (click)="selectedTime = s"
+          [class.selected]="selectedTime === s"
+        >
+          <img src="assets/img/clock.png" alt="clock">
+          {{ getScheduleTime(s) }}
+        </div>
+      </ng-container>
+    </div>
+
+    <h1>Selectionnez un point de livraison</h1>
+    <div class="options">
+      <div class="option" *ngFor="let location of locations" (click)="selectedLocation = location"
+        [class.selected]="selectedLocation === location">
+        <img src="assets/img/pinpoint.png" alt="location" class="pinpoint">
+        {{ location }}
+      </div>
+    </div>
+
+    <h1>Moyen de Paiement</h1>
+    <div class="options">
+      <div class="option" [class.selected]="selectedPaymentType === 'CREDITS'"  (click)="selectedPaymentType = 'CREDITS'"
+        [ngClass]="{'disabled': !hasEnoughCredits()}">
+        Crédits
+      </div>
+      <div class="option" (click)="selectedPaymentType = 'CARD'" [class.selected]="selectedPaymentType === 'CARD'">
+        Carte bleu
+      </div>
+    </div>
+
+    <div class="card-form" *ngIf="selectedPaymentType === 'CARD'">
+      <div class="form-group">
+        <label>Information de payement</label>
+        <input type="text" placeholder="Numéro de carte bleu" [(ngModel)]="paymentInformations">
+      </div>
+    </div>
+  </div>
+  <app-total text="Payer" [context]="'payment'" (place_order)="placeOrder()" (login)="openLoginPopUp()"></app-total>
+</div>

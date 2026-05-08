@@ -1,0 +1,13 @@
+Dans le ruter on exposera les différentes ressources que l'on considère utile pour le client
+Par exemple, pour que le client puisse récupérer la liste des restaurants
+il va falloir exposer la route "/restaurant" (pour qu'il puisse faire un GET /restaurants
+le router appelera la facade correspondante "RestaurantFacade.getRestaurants()" etc...
+
+Par exemple comme au PS6 en express (minimal et potentielles erreurs mais vous avez compris)
+
+const router = express.Router();
+
+router.get('/restaurants', (req, res) => {
+    restaurants = RestaurantFacade.getRestaurants();
+    return res.status(200).json(restaurants);
+}

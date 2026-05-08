@@ -1,0 +1,161 @@
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.popup-box {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  max-width: 70vw;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+
+  h2 {
+    margin: 0;
+    color: #1a1a1a;
+  }
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #999;
+  cursor: pointer;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+
+  &:hover {
+    color: #333;
+  }
+}
+
+.subtitle {
+  color: #666;
+  margin: 0 0 1.5rem 0;
+}
+
+.dishes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.dish-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  align-items: center;
+}
+
+.dish-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.dish-details {
+  flex: 1;
+
+  h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.2rem;
+    color: #1a1a1a;
+  }
+
+  p {
+    margin: 0.25rem 0;
+    color: #666;
+  }
+}
+
+.dish-price {
+  font-weight: 700;
+  color: #2e9861;
+  font-size: 1.1rem;
+}
+
+.dish-type {
+  font-size: 0.9rem;
+}
+
+.dish-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.edit-btn, .delete-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.9rem;
+}
+
+.edit-btn {
+  background: #2e9861;
+  color: white;
+
+  &:hover {
+    background: #257a4e;
+  }
+}
+
+.delete-btn {
+  background: #dc3545;
+  color: white;
+
+  &:hover {
+    background: #c82333;
+  }
+}
+
+.no-dishes {
+  text-align: center;
+  padding: 2rem;
+  color: #666;
+}
+
+.create-dish-btn {
+  width: 100%;
+  padding: 0.85rem;
+  background: #2e9861;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 1.5rem;
+
+  &:hover {
+    background: #257a4e;
+  }
+}

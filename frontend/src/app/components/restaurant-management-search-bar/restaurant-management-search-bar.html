@@ -1,0 +1,7 @@
+<div class="restaurant-search-container">
+    <input type="text" placeholder="Chercher un restaurant..." [(ngModel)]="userInput" class="restaurant-user-input">
+    <div class="btn-section">
+        <button (click)="search()" class="btn" >Rechercher</button>
+        <button (click)="createRestaurant()" class="btn" id="add-restaurant-btn">Ajouter +</button>
+    </div>
+</div>

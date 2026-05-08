@@ -1,0 +1,128 @@
+<div class="popup-overlay" *ngIf="showFiltersPopup" (click)="closeFiltersPopup()">
+    <div class="popup-content" (click)="$event.stopPropagation()">
+        <div class="popup-header">
+            <h2>Filtres</h2>
+            <button class="close-btn" (click)="closeFiltersPopup()">×</button>
+        </div>
+
+        <div class="filters-container">
+            <div class="filter-section">
+                <div class="filter-header">
+                    <label class="filter-label">Disponibilité</label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" [(ngModel)]="availabilityFilter.isActivated">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="filter-content" *ngIf="availabilityFilter.isActivated">
+                    <div class="time-inputs">
+                        <div class="time-input-group">
+                            <input type="number" min="0" max="23" [(ngModel)]="availabilityFilter.time.hours"
+                                (blur)="validateHours()" placeholder="HH" class="time-input">
+                            <span class="time-separator">:</span>
+                            <input type="number" min="0" max="59" [(ngModel)]="availabilityFilter.time.minutes"
+                                (blur)="validateMinutes()" placeholder="MM" class="time-input">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <div class="filter-section">
+                <div class="filter-header">
+                    <label class="filter-label">Fourchette de prix €</label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" [(ngModel)]="priceRangeFilter.isActivated">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="filter-content" *ngIf="priceRangeFilter.isActivated">
+                    <div class="price-inputs">
+                        <div class="price-input-group">
+                            <label>Min</label>
+                            <input type="number" [(ngModel)]="priceRangeFilter.minprice" (blur)="validatePriceRange()"
+                                placeholder="0" class="price-input">
+                        </div>
+                        <div class="price-input-group">
+                            <label>Max</label>
+                            <input type="number" [(ngModel)]="priceRangeFilter.maxprice" (blur)="validatePriceRange()"
+                                placeholder="100" class="price-input">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+      
+
+            <div class="filter-section">
+                <div class="filter-header">
+                    <label class="filter-label">Type d'établissement</label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" [(ngModel)]="establishmentTypeFilter.isActivated">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="filter-content" *ngIf="establishmentTypeFilter.isActivated">
+                    <div class="chips-container">
+                        <label class="chip" *ngFor="let type of availableEstablishmentTypes">
+                            <input type="checkbox" [value]="type.key" [checked]="isEstablishmentTypeSelected(type.key)"
+                                (change)="toggleEstablishmentType(type.key)">
+                            <span>{{ type.label }}</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+            <div class="filter-section">
+                <div class="filter-header">
+                    <label class="filter-label">Type de cuisine</label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" [(ngModel)]="cookingTypeFilter.isActivated">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="filter-content" *ngIf="cookingTypeFilter.isActivated">
+                    <div class="chips-container">
+                        <label class="chip" *ngFor="let type of availableCookingTypes">
+                            <input type="checkbox" [value]="type.key" [checked]="isCookingTypeSelected(type.key)"
+                                (change)="toggleCookingType(type.key)">
+                            <span>{{ type.label }}</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="filter-section">
+                <div class="filter-header">
+                    <label class="filter-label">Plats spécifiques</label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" [(ngModel)]="specificDishFilter.isActivated">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="filter-content" *ngIf="specificDishFilter.isActivated">
+                    <div class="chips-container">
+                        <label class="chip" *ngFor="let dish of availableSpecificDishes">
+                            <input type="checkbox" [value]="dish.key" [checked]="isSpecificDishSelected(dish.key)"
+                                (change)="toggleSpecificDish(dish.key)">
+                            <span>{{ dish.label }}</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="popup-footer">
+            <button class="btn-secondary" (click)="resetFilters()">Réinitialiser</button>
+            <button class="btn-primary" (click)="applyFilters()">Appliquer</button>
+        </div>
+    </div>
+</div>

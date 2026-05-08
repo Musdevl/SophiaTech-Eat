@@ -1,0 +1,29 @@
+<div class="total-container">
+  <h1>Total</h1>
+
+  <div class="information-container">
+    <div class="dish-price-information-container">
+      <div class="dish-price-information" *ngFor="let dishInCart of getDishes()">
+        <div class="dish-name">{{ dishInCart.dish.name }}</div>
+
+        <section *ngIf="dishInCart.selectedToppings.length > 0">
+          <div class="dish-topping" *ngFor="let topping of dishInCart.selectedToppings">
+            + {{ topping.name }} (+{{ topping.price }}€)
+          </div>
+        </section>
+
+        <div class="dish-price">{{ computeDishInCartPrice(dishInCart) }} €</div>
+        <div class="dish-quantity">Qté: {{dishInCart.quantity}}</div>
+      </div>
+    </div>
+
+    <div class="payment-information-container">
+      <div class="total-ttc">Total TTC :</div>
+      <div class="total-ttc-price">{{ totalTTC() }} €</div>
+    </div>
+  </div>
+
+  <div class="button-validate-cart" [class.disabled]="isCartEmpty()" (click)="validateCart()">
+    {{ text }}
+  </div>
+</div>

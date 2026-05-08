@@ -1,0 +1,44 @@
+<div class="popup-overlay" *ngIf="visible" (click)="closePopup()">
+    <div class="popup-box" (click)="$event.stopPropagation()">
+        <div class="popup-header">
+            <h2>Créer un nouveau restaurant</h2>
+            <button class="close-btn" (click)="closePopup()">&times;</button>
+        </div>
+
+        <form class="restaurant-form">
+            <label>Nom du restaurant <span class="required">*</span></label>
+            <input type="text" [(ngModel)]="name" name="name" placeholder="Ex: Le Petit Bistro">
+
+            <label>Adresse <span class="required">*</span></label>
+            <input type="text" [(ngModel)]="address" name="address" placeholder="Ex: 123 Rue de la Paix, 75001 Paris">
+
+            <label>Type d'établissement <span class="required">*</span></label>
+            <select [(ngModel)]="establishmentType" name="establishmentType">
+                <option value="">-- Sélectionner un type --</option>
+                <option *ngFor="let type of establishmentTypes" [value]="type">
+                    {{ type }}
+                </option>
+            </select>
+
+            <label>Type de cuisine <span class="required">*</span></label>
+            <select [(ngModel)]="cookingType" name="cookingType">
+                <option value="">-- Sélectionner un type de cuisine --</option>
+                <option *ngFor="let type of cookingTypes" [value]="type">
+                    {{ type }}
+                </option>
+            </select>
+
+            <label>URL de l'image</label>
+            <input type="text" [(ngModel)]="picture" name="picture" placeholder="https://exemple.com/image.jpg">
+
+            <div class="form-footer">
+                <button class="cancel-btn" type="button" (click)="closePopup()">
+                    Annuler
+                </button>
+                <button class="create-btn" type="button" (click)="createRestaurant()">
+                    Créer le restaurant
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,33 @@
+<app-navbar class="nav-bar" (loginPopupOpened)="openPopUp()" [context]="'owner'"></app-navbar>
+<h1>Bonjour {{getUserName()}} !</h1>
+
+<div class="restaurants-container">
+
+  <app-restaurant-management-search-bar class="search-bar-management-page" (addRestaurant)="showCreateRestaurantPopUp()"
+    (searchRestaurant)="searchRestaurant($event)"></app-restaurant-management-search-bar>
+
+  <div class="restaurant-container">
+    <div class="restaurants-grid" *ngIf="getRestaurants().length > 0">
+      <div class="restaurant-card" *ngFor="let restaurant of getRestaurants()" (click)="selectRestaurant(restaurant)">
+        <img class="restaurant-img" [src]="restaurant.picture" alt="restaurant-img">
+        <div class="restaurant-info">
+          <h2 class="restaurant-name">{{ restaurant.name }}</h2>
+          <p class="restaurant-address">{{ restaurant.address }}</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="no-restaurants" *ngIf="getRestaurants().length <= 0">
+      Aucun restaurants en votre possession
+    </h2>
+  </div>
+</div>
+<app-restaurant-dishes-popup class="create-dish-pop-up" [visible]="showDishesPopup" [restaurant]="selectedRestaurant!" [dishes]="restaurantDishes"
+  (onClose)="closeDishesPopup()" (reload)="reloadDishes()">
+</app-restaurant-dishes-popup>
+
+<app-login-pop-up [showLoginPopup]="opened" (closePopUp)="closePopUp()"></app-login-pop-up>
+
+
+<app-create-restaurant-pop-up [visible]="showCreateRestaurant" (onClose)="closeCreateRestaurantPopUp()"
+  (onCreate)="handleCreateRestaurant($event)"></app-create-restaurant-pop-up>

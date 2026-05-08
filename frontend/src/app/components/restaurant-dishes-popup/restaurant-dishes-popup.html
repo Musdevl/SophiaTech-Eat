@@ -1,0 +1,41 @@
+<div class="popup-overlay" *ngIf="visible" (click)="close()">
+  <div class="popup-box" (click)="$event.stopPropagation()">
+    <div class="popup-header">
+      <h2>{{ restaurant!.name }}</h2>
+      <button class="close-btn" (click)="close()">&times;</button>
+    </div>
+
+    <p class="subtitle">Liste des plats</p>
+
+    <button class="create-dish-btn" (click)="openCreateDishPopup()">
+      + Créer un nouveau plat
+    </button>
+
+    <div class="dishes-list" *ngIf="dishes.length > 0">
+      <div class="dish-item" *ngFor="let dish of dishes">
+        <img class="dish-img" [src]="dish.picture" alt="dish-img">
+        <div class="dish-details">
+          <h3>{{ dish.name }}</h3>
+          <p class="dish-price">{{ dish.price }}€</p>
+          <p class="dish-type">{{ dish.dishType }} - {{ dish.dishSubType }}</p>
+        </div>
+        <div class="dish-actions">
+          <button class="edit-btn" (click)="openEditDishPopup(dish)">Modifier</button>
+          <button class="delete-btn" (click)="deleteDish(dish)">Supprimer</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="no-dishes" *ngIf="dishes.length === 0">
+      Aucun plat disponible
+    </div>
+  </div>
+
+  <app-create-dish-popup [visible]="showCreateDishPopup" [restaurantId]=restaurant!.id
+    (onClose)="closeCreateDishPopup()" (onCreate)="handleCreateDish($event)">
+  </app-create-dish-popup>
+
+  <app-edit-dish-pop-up [visible]="showEditDishPopup" [restaurantId]=restaurant!.id (onClose)="closeEditDishPopup()"
+    (onEdit)="handleEditDish($event)" [dish]="selectedDish">
+  </app-edit-dish-pop-up>
+</div>

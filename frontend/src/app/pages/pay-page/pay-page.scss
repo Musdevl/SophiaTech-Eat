@@ -1,0 +1,160 @@
+.pay-page {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 3rem;
+  padding: 3rem;
+  max-width: 1600px;
+  margin: 0 auto;
+
+  @media (max-width: 968px) {
+    grid-template-columns: 1fr;
+    padding: 1.5rem;
+  }
+}
+
+.selection {
+  border-right: 2px solid #e0e0e0;
+  padding-right: 3rem;
+
+  @media (max-width: 968px) {
+    border-right: none;
+    border-bottom: 2px solid #e0e0e0;
+    padding-right: 0;
+    padding-bottom: 2rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 3rem 0 2rem 0;
+    color: #1a1a1a;
+    position: relative;
+    padding-bottom: 1rem;
+
+    &:first-child {
+      margin-top: 0;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #4CAF50, #81C784);
+      border-radius: 2px;
+    }
+  }
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: white;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+
+  img {
+    width: 15px;
+    height: 20px;
+    opacity: 0.7;
+  }
+
+  &:hover {
+    border-color: #4CAF50;
+    transform: translateY(-2px);
+
+    img {
+      opacity: 1;
+    }
+  }
+
+  &.selected {
+    background: #4CAF50;
+    border-color: #4CAF50;
+    color: white;
+
+    img {
+      opacity: 1;
+      filter: brightness(0) invert(1);
+    }
+  }
+}
+
+
+.no-schedule {
+  width: 100%;
+  display: flex;
+  font-size: 16px;
+  justify-content: center;
+}
+
+.card-form {
+  background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+  padding: 2rem;
+  border-radius: 16px;
+  margin-top: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+  .form-group {
+    margin-bottom: 0;
+
+    label {
+      display: block;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: all 0.2s;
+      box-sizing: border-box;
+
+      &:focus {
+        outline: none;
+        border-color: #4CAF50;
+        box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+      }
+
+      &::placeholder {
+        color: #aaa;
+      }
+    }
+  }
+}
+
+app-total {
+  padding-left: 0;
+}
+
+@media (max-width: 768px) {
+  .card-form {
+    padding: 1.5rem;
+  }
+}
+
+.option.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}

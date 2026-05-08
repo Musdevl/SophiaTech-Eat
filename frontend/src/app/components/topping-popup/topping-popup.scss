@@ -1,0 +1,107 @@
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.dish-toppings {
+  font-size: 0.85rem;
+  color: #666;
+  font-style: italic;
+  margin-top: 0.25rem;
+}
+
+.popup-box {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+  margin: 0 0 0.5rem 0;
+  color: #1a1a1a;
+}
+
+p {
+  color: #666;
+  margin: 0 0 1.5rem 0;
+}
+
+.toppings-list {
+  margin: 1.5rem 0;
+}
+
+.topping {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: #4CAF50;
+    background: #f8fdf8;
+  }
+
+  input {
+    margin-right: 1rem;
+    cursor: pointer;
+  }
+
+  span {
+    flex: 1;
+  }
+}
+
+.topping-price {
+  color: #4CAF50;
+  font-weight: 600;
+}
+
+.popup-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.cancel-btn, .confirm-btn {
+  flex: 1;
+  padding: 0.85rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cancel-btn {
+  background: #f0f0f0;
+  color: #333;
+
+  &:hover {
+    background: #e0e0e0;
+  }
+}
+
+.confirm-btn {
+  background: #4CAF50;
+  color: white;
+
+  &:hover {
+    background: #45a049;
+  }
+}

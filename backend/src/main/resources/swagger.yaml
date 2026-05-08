@@ -1,0 +1,367 @@
+openapi: 3.0.3
+info:
+  title: STE API
+  version: 1.0.0
+    
+tags:
+  - name: Restaurants
+  - name: Dishes
+  - name: Schedules
+  - name: Orders
+  - name: Customers
+  - name: Suggestions
+
+paths:
+  # ==================== RESTAURANT ENDPOINTS ====================
+  /restaurants:
+    post:
+      tags: [ Restaurants ]
+      summary: Filter restaurants
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                $ref: '#/components/schemas/Filter'
+      responses:
+        '201':
+          description: Success
+
+  /restaurants/create:
+    post:
+      tags: [ Restaurants ]
+      summary: Create restaurant
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                address: { type: string }
+                owner: { type: string }
+                establishmentType: { type: string }
+                cookingType: { type: string }
+                picture: { type: string }
+      responses:
+        '201':
+          description: Success
+
+  /restaurants/locations:
+    get:
+      tags: [ Restaurants ]
+      summary: Get all locations
+      responses:
+        '200':
+          description: Success
+
+  /restaurants/{restaurant_id}:
+    get:
+      tags: [ Restaurants ]
+      summary: Get restaurant by ID
+      parameters:
+        - name: restaurant_id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Success
+
+  /restaurants/owner/{owner_name}/restaurants:
+    get:
+      tags: [ Restaurants ]
+      summary: Get restaurants by owner
+      parameters:
+        - name: owner_name
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200':
+          description: Success
+
+  # ==================== DISH ENDPOINTS ====================
+  /restaurants/{restaurant_id}/dishes:
+    get:
+      tags: [ Dishes ]
+      summary: Get restaurant dishes
+      parameters:
+        - { name: restaurant_id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Success }
+    post:
+      tags: [ Dishes ]
+      summary: Add dish
+      parameters:
+        - { name: restaurant_id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DishDTO'
+      responses:
+        '201': { description: Success }
+
+  /restaurants/dishes/{dish_id}:
+    get:
+      tags: [ Dishes ]
+      summary: Get dish by ID
+      parameters:
+        - { name: dish_id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Success }
+
+  /restaurants/{restaurant_id}/dishes/{dish_id}:
+    put:
+      tags: [ Dishes ]
+      summary: Update dish
+      parameters:
+        - { name: restaurant_id, in: path, required: true, schema: { type: integer } }
+        - { name: dish_id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DishDTO'
+      responses:
+        '200': { description: Success }
+    delete:
+      tags: [ Dishes ]
+      summary: Delete dish
+      parameters:
+        - { name: restaurant_id, in: path, required: true, schema: { type: integer } }
+        - { name: dish_id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Success }
+
+  # ==================== SCHEDULE ENDPOINTS ====================
+  /restaurants/{restaurant_id}/schedules:
+    get:
+      tags: [ Schedules ]
+      summary: Get schedules
+      parameters:
+        - { name: restaurant_id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Success }
+    post:
+      tags: [ Schedules ]
+      summary: Add schedule
+      parameters:
+        - { name: restaurant_id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScheduleDTO'
+      responses:
+        '201': { description: Success }
+
+  /restaurants/{restaurant_id}/schedules/{schedule_id}:
+    get:
+      tags: [ Schedules ]
+      summary: Get schedule
+      parameters:
+        - { name: restaurant_id, in: path, required: true, schema: { type: integer } }
+        - { name: schedule_id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Success }
+    delete:
+      tags: [ Schedules ]
+      summary: Delete schedule
+      parameters:
+        - { name: restaurant_id, in: path, required: true, schema: { type: integer } }
+        - { name: schedule_id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Success }
+
+  /restaurants/{restaurant_id}/schedules/{schedule_id}/capacity:
+    get:
+      tags: [ Schedules ]
+      summary: Get capacity
+      parameters:
+        - { name: restaurant_id, in: path, required: true, schema: { type: integer } }
+        - { name: schedule_id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Success }
+    put:
+      tags: [ Schedules ]
+      summary: Update capacity
+      parameters:
+        - { name: restaurant_id, in: path, required: true, schema: { type: integer } }
+        - { name: schedule_id, in: path, required: true, schema: { type: integer } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                capacity: { type: integer }
+      responses:
+        '200': { description: Success }
+
+  # ==================== ORDER ENDPOINTS ====================
+  /orders:
+    post:
+      tags: [ Orders ]
+      summary: Place order
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderDTO'
+      responses:
+        '201': { description: Success }
+
+  /orders/{order_id}:
+    get:
+      tags: [ Orders ]
+      summary: Get order
+      parameters:
+        - { name: order_id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: Success }
+
+  /orders/on-going-orders/dishes:
+    get:
+      tags: [ Orders ]
+      summary: Get ongoing orders dishes
+      responses:
+        '200': { description: Success }
+
+  # ==================== CUSTOMER ENDPOINTS ====================
+  /customers:
+    post:
+      tags: [ Customers ]
+      summary: Create customer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                customerName: { type: string }
+      responses:
+        '201': { description: Success }
+
+  /customers/{customer_id}:
+    get:
+      tags: [ Customers ]
+      summary: Get customer
+      parameters:
+        - { name: customer_id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Success }
+
+  /customers/{customer_id}/order-history:
+    get:
+      tags: [ Customers ]
+      summary: Get order history
+      parameters:
+        - { name: customer_id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Success }
+    post:
+      tags: [ Customers ]
+      summary: Add order to history
+      parameters:
+        - { name: customer_id, in: path, required: true, schema: { type: string } }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                orderId: { type: integer }
+      responses:
+        '201': { description: Success }
+
+  /customers/check-customer-account/{customer_id}:
+    get:
+      tags: [ Customers ]
+      summary: Check/create customer account
+      parameters:
+        - { name: customer_id, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Success }
+
+  # ==================== SUGGESTION ENDPOINTS ====================
+
+  /suggestions/dishes/{user_input}:
+    get:
+      tags: [ Suggestions ]
+      summary: Get suggestion from user input
+      parameters:
+        - { name: user_input, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Success }
+        '204': { description: No template found for this input }
+  /suggestions/dishes/picture:
+    post:
+      tags: [ Suggestions ]
+      summary: Post a picture and retrieve a suggestion from it
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                picture_value: { type: string }
+      responses:
+        '201': { description: Success }
+        '204': { description: No template found for this input }
+
+
+# ==================== COMPONENTS ====================
+components:
+  schemas:
+    DishDTO:
+      type: object
+      properties:
+        name: {type: string}
+        price: {type: number}
+        toppings: {type: array, items: {type: string}}
+        diet: {type: string}
+        dishType: {type: string}
+        dishSubType: {type: string}
+        picture: {type: string}
+
+    ScheduleDTO:
+      type: object
+      properties:
+        startTime:
+          type: object
+          properties:
+            hour: {type: integer}
+            minute: {type: integer}
+        endTime:
+          type: object
+          properties:
+            hour: {type: integer}
+            minute: {type: integer}
+        dayOfWeek: 
+          type: string
+          enum: [MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY]
+        capacity: {type: integer}
+
+    OrderDTO:
+      type: object
+      properties:
+        customerName: {type: string}
+        restaurantId: {type: integer}
+        scheduleId: {type: integer}
+        location: 
+          type: string
+          enum: [ON_SITE, TAKE_AWAY, DELIVERY]
+        orderedDishes: {type: array, items: {type: integer}}
+        paymentInfo: {type: string}
+        paymentType: 
+          type: string
+          enum: [CREDIT_CARD, CASH, PAYPAL]
+
+    Filter:
+      type: object
+      properties:
+        type: {type: string}
+        value: {type: string}

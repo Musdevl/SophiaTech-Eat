@@ -1,0 +1,173 @@
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+}
+
+.popup-box {
+  background: white;
+  padding: 20px;
+  width: 40vw;
+  max-width: 600px;
+  min-width: 400px;
+  border-radius: 10px;
+  animation: fadeIn 0.2s ease-in-out;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 15px;
+
+  h2 {
+    margin: 0;
+    color: #333;
+  }
+
+  .close-btn {
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #333;
+    }
+  }
+}
+
+.restaurant-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: -8px;
+    font-size: 14px;
+
+    .required {
+      color: #ff4444;
+      font-weight: bold;
+    }
+  }
+
+  input,
+  select {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+
+    &:focus {
+      outline: none;
+      border-color: #00a94f;
+    }
+
+    &::placeholder {
+      color: #999;
+    }
+  }
+
+  select {
+    background-color: white;
+    cursor: pointer;
+
+    option {
+      padding: 10px;
+    }
+  }
+
+  .form-footer {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: all 0.2s ease;
+    }
+
+    .cancel-btn {
+      background: #f5f5f5;
+      color: #666;
+
+      &:hover {
+        background: #e0e0e0;
+        transform: translateY(-2px);
+      }
+
+      &:active {
+        transform: translateY(0px);
+      }
+    }
+
+    .create-btn {
+      background: #00a94f;
+      color: white;
+
+      &:hover {
+        background: #008f44;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 169, 79, 0.3);
+      }
+
+      &:active {
+        transform: translateY(0px);
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// Styles pour la scrollbar
+.popup-box::-webkit-scrollbar {
+  width: 8px;
+}
+
+.popup-box::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.popup-box::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 10px;
+
+  &:hover {
+    background: #555;
+  }
+}

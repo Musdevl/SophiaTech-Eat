@@ -1,0 +1,69 @@
+<div class="popup-overlay" *ngIf="visible" (click)="closePopup()">
+  <div class="popup-box" (click)="$event.stopPropagation()">
+    <div class="popup-header">
+      <h2>Modification de {{dishName}}</h2>
+      <button class="close-btn" (click)="closePopup()">&times;</button>
+    </div>
+
+    <form class="dish-form">
+      <label>Nom du plat</label>
+      <input type="text" [(ngModel)]="dishName" name="name">
+
+      <label>Prix</label>
+      <input type="number" [(ngModel)]="dishPrice" name="price">
+
+      <label>Type</label>
+      <select [(ngModel)]="dishType" name="dishType">
+        <option value="">-- Sélectionner un type --</option>
+        <option *ngFor="let type of dishTypes" [value]="type">
+          {{ type }}
+        </option>
+      </select>
+
+      <label>Sous-type</label>
+      <select [(ngModel)]="dishSubType" name="dishSubType">
+        <option value="">-- Sélectionner un sous-type --</option>
+        <option *ngFor="let subType of dishSubTypes" [value]="subType">
+          {{ subType }}
+        </option>
+      </select>
+
+      <label>URL de l'image</label>
+      <input type="text" [(ngModel)]="picture" name="picture">
+
+      <label>Toppings</label>
+      <div class="topping-add">
+        <input type="text" placeholder="Nom" [(ngModel)]="newToppingName" name="toppingName">
+        <input type="number" placeholder="Prix" [(ngModel)]="newToppingPrice" name="toppingQty">
+        <button type="button" (click)="addTopping()" class="add-topping-btn">Ajouter</button>
+      </div>
+      <ul *ngIf="toppings.length > 0">
+        <li *ngFor="let t of toppings; let i = index">
+          {{ t.name }} : {{ t.price }}€
+          <button type="button" (click)="removeTopping(i)">X</button>
+        </li>
+      </ul>
+
+      <label>Diet</label>
+      <div class="diet-add">
+        <select [(ngModel)]="newDietValue" name="dietValue">
+          <option value="">-- Sélectionner un régime --</option>
+          <option *ngFor="let dietType of dietTypes" [value]="dietType">
+            {{ dietType }}
+          </option>
+        </select>
+        <button type="button" (click)="addDiet()" class="add-diet-btn">Ajouter</button>
+      </div>
+      <ul *ngIf="diet.length > 0">
+        <li *ngFor="let d of diet; let i = index">
+          {{ d }}
+          <button type="button" (click)="removeDiet(i)">X</button>
+        </li>
+      </ul>
+
+      <button class="create-btn" (click)="editDish()" type="button">
+        Valider les modifications
+      </button>
+    </form>
+  </div>
+</div>

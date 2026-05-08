@@ -1,0 +1,43 @@
+<h1>Ajout d'un restaurant</h1>
+
+<form #restaurantForm="ngForm" (ngSubmit)="onSubmit()">
+  <input
+    type="text"
+    name="name"
+    [(ngModel)]="restaurantName"
+    placeholder="Nom du restaurant"
+    required
+    #name="ngModel">
+  <span *ngIf="name.invalid && name.touched">Ce champ est requis</span>
+
+  <input
+    type="text"
+    name="address"
+    [(ngModel)]="address"
+    placeholder="Adresse du restaurant"
+    required
+    #addr="ngModel">
+  <span *ngIf="addr.invalid && addr.touched">Ce champ est requis</span>
+
+  <select
+    name="establishmentType"
+    [(ngModel)]="establishmentType"
+    required
+    #estType="ngModel">
+    <option value="" disabled>Type d'établissement</option>
+    <option *ngFor="let type of establishmentTypes" [value]="type">{{ type }}</option>
+  </select>
+  <span *ngIf="estType.invalid && estType.touched">Ce champ est requis</span>
+
+  <select
+    name="cookingType"
+    [(ngModel)]="cookingType"
+    required
+    #cookType="ngModel">
+    <option value="" disabled>Type de cuisine</option>
+    <option *ngFor="let type of cookingTypes" [value]="type">{{ type }}</option>
+  </select>
+  <span *ngIf="cookType.invalid && cookType.touched">Ce champ est requis</span>
+
+  <button type="submit" [disabled]="restaurantForm.invalid">Créer le restaurant</button>
+</form>
